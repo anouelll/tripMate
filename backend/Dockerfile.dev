@@ -1,0 +1,12 @@
+FROM maven:3.9.6-eclipse-temurin-21-alpine AS dev
+
+WORKDIR /app
+
+# Update apk packages to fix vulnerabilities
+RUN apk update && apk upgrade --no-cache
+
+COPY . .
+
+EXPOSE 8080
+
+CMD [ "mvn", "spring-boot:run" ]
